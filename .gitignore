@@ -32,3 +32,5 @@ testcontainers.properties
 
 # CI
 .github/workflows/*.tmp
+# CI workflow (requires 'workflow' PAT scope to push; keep local until configured)
+.github/workflows/ci.yml

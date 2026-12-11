@@ -212,6 +212,18 @@ InventoryBenchmark.idempotencyCheck         thrpt    5  22100.4 ±1200.3  ops/s
 
 10. **No caching**: Product/inventory reads hit the database every time. Add Redis for read-heavy paths.
 
+11. **CI workflow requires `workflow` PAT scope**: The `.github/workflows/ci.yml` file is present but requires a GitHub token with `workflow` scope to push. Add it before enabling CI.
+
+## CI/CD
+
+A GitHub Actions workflow (`.github/workflows/ci.yml`) is included that runs on push/PR to `main`:
+- Sets up JDK 17 on Ubuntu
+- Runs `mvn clean test`
+- Generates JaCoCo coverage report
+- Uploads coverage and test results as artifacts
+
+To enable: ensure your GitHub token has the `workflow` scope, then push the workflow file.
+
 ## License
 
 MIT License - Copyright (c) 2026 Ayush Gawai
